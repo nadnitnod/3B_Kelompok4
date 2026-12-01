@@ -1,3 +1,1 @@
-yesss.....okeee
-#include <stdio.h>
-#include <time.h>
+kodenya di trilal
