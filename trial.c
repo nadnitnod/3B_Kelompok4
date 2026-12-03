@@ -5,3 +5,4 @@
 LINEAR SEARCH
 binary search
 Interpolation search
+search
