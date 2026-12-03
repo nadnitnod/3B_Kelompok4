@@ -3,3 +3,4 @@
 #include <stdlib.h>
 
 LINEAR SEARCH
+binary search
