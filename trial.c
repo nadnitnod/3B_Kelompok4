@@ -19,9 +19,5 @@ int main() {
     }
     clock_t end = clock();
 
-    printf("Index  : 0\n");
-    printf("Waktu  : %f detik\n", CLOCKS_PER_SEC);
-    printf("memori : %zu bytes\n", sizeof(array));
-
     return 0;
 }
