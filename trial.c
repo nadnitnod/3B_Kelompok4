@@ -1,52 +1,30 @@
+
+LINEAR SEARCH
 #include <stdio.h>
-#include <stdlib.h>
 #include <time.h>
 
+int main() {
+    int array[] = {10, 20, 25, 30, 40, 50, 60, 70, 80};
+    int search;
 
-int main(void)
-{
-    printf("## program linear seacrh ##\n");
-    printf("============================\n");
+    printf("Cari angka: ");
+    scanf("%d", &search);
 
-    int arr_count, i, num;
-    clock_t start, end;
-    double cpu_time_used;
-
-    printf("masukkan jumlah data: ");
-    scanf("%d",&arr_count);
-    int input[arr_count];
-
-    printf("masukkan %d data (dipisah dengan enter): \n",arr_count);
-
-    //simpan setiap data yang dimasukkan ke dalam array
-    for(i = 0; i < arr_count; i++){
-        scanf("%d",&input[i]);
-    }
-
-    printf("\n");
-
-    printf("masukkan data yang akan dicari: ");
-    scanf("%d",&num);
-
-    //proses pencarian data
-    start = clock();
-    for(i = 0; i < arr_count; i++){
-        if(input[i] == num){
-            printf("data ditemukan pada index ke-%d",i);
-            break;
-
+    clock_t start = clock();
+    for (int i = 0; i < sizeof(array) / sizeof(array[0]); i++) {
+        if (array[i] == search) {
+            clock_t end = clock();
+            printf("Index  : %d\n", i);
+            printf("Waktu  : %f detik\n", (double)(end - start) / CLOCKS_PER_SEC);
+            printf("Memori : %zu bytes\n", sizeof(array));
+            return 0;
         }
     }
-    end = clock();
-    cpu_time_used = ((double) (end - start)) /  CLOCKS_PER_SEC;
-    printf("\nWaktu eksekusi: %f dettik\n", cpu_time_used);
-    printf("memori yang digunakan: %lu bytes\n", sizeof(input));
-    
-    if(i == arr_count){
-        printf("data tidak ditemukan");
-    }
+    clock_t end = clock();
 
-    printf("\n");
+    printf("Index  : -1\n");
+    printf("Waktu  : %f detik\n", (double)(end - start) / CLOCKS_PER_SEC);
+    printf("Memori : %zu bytes\n", sizeof(array));
+
     return 0;
-
 }
