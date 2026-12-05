@@ -11,7 +11,6 @@ int main() {
     clock_t start = clock();
     for (int i = 0; i < sizeof(array) / sizeof(array[0]); i++) {
         if (array[i] == search) {
-            clock_t end = clock();
             printf("Index  : %d\n", i);
             printf("Waktu  : %f detik\n", CLOCKS_PER_SEC);
             printf("memori : %zu bytes\n", sizeof(array));
