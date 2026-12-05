@@ -21,3 +21,23 @@ int main() {
 
     return 0;
 }
+    int Binary { 
+        int kiri =0 
+        int kanan = n-1;
+      while (kiri<=kanan){
+        langkah++
+        int tengah = (kiri+kanan+1)/2;
+        if (array[tengah]==search){
+            printf("Index  : %d\n", tengah);
+            printf("Waktu  : %f detik\n", CLOCKS_PER_SEC);
+            printf("memori : %zu bytes\n", sizeof(array));
+            return 0;
+        }
+        else if (array[tengah]<search){
+            kiri = tengah+1;
+        }
+        else{
+            kanan = tengah-1;
+        }
+}
+}
