@@ -1,5 +1,3 @@
-
-LINEAR SEARCH
 #include <stdio.h>
 #include <time.h>
 
