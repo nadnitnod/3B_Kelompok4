@@ -13,16 +13,16 @@ int main() {
         if (array[i] == search) {
             clock_t end = clock();
             printf("Index  : %d\n", i);
-            printf("Waktu  : %f detik\n", (double)(end - start) / CLOCKS_PER_SEC);
-            printf("Memori : %zu bytes\n", sizeof(array));
+            printf("Waktu  : %f detik\n", CLOCKS_PER_SEC);
+            printf("memori : %zu bytes\n", sizeof(array));
             return 0;
         }
     }
     clock_t end = clock();
 
-    printf("Index  : -1\n");
-    printf("Waktu  : %f detik\n", (double)(end - start) / CLOCKS_PER_SEC);
-    printf("Memori : %zu bytes\n", sizeof(array));
+    printf("Index  : 0\n");
+    printf("Waktu  : %f detik\n", CLOCKS_PER_SEC);
+    printf("memori : %zu bytes\n", sizeof(array));
 
     return 0;
 }
