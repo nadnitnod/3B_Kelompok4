@@ -1,63 +1,45 @@
 #include <stdio.h>
 #include <time.h>
 
-int main() 
-{
-    int array[] = {10, 20, 25, 30, 40, 50, 60, 70, 80};
-    int search;
-    int n= sizeof(array) / sizeof(array[0]);
-
-    printf("Cari angka: ");
-    scanf("%d", &search);
-
-    clock_t start = clock (); 
-    for (int i = 0; i < sizeof(array); i++) {
-        if (array[i] == search) 
-        break;
-         clock_t end = clock (); 
-        {
-            printf("index : %d\n", i);
-            printf("Waktu  : %f\n", CLOCKS_PER_SEC);
-            printf("sizeof : %d\n", sizeof(array));
-        
+// 1. Fungsi Linear Search
+int linearSearch(int data[], int jumlahData, int x) {
+    for (int i = 0; i < jumlahData; i++) {
+        if (data[i] == x) {
+            return i;
         }
     }
-    
-    int binary() {
-        int langkahBinary=0;
-        int IndexBinary =-1;
-        int kiri =0;
-        int kanan = n-1;
+    return -1;
+}
 
-        clock_t start = clock (); 
-         while (kiri<=kanan){
-        langkahBinary++;
-        int tengah = (kiri+kanan)/2;
-            if (array[tengah]==search){
-            IndexBinary = tengah;
-            break; }
-            else if (array[tengah]<search){
-            kiri = tengah+1; }
-            else{
-            kanan = tengah-1;}
-        } 
-        clock_t end = clock();
+// 2. Fungsi Binary Search
+int binarySearch(int data[], int jumlahData, int x) {
+    int kiri = 0;
+    int kanan = jumlahData - 1;
 
-          { printf("index : %d\n", IndexBinary);
-            printf("Waktu  : %f\n", (double)langkahBinary);
-            printf("sizeof : %d\n", sizeof(array));
-        
-            }   
-    }   
-    int interpolationSearch(int data[], int jumlahData, int x) {
-        int low = 0;
-        int high = jumlahData - 1;
+    while (kiri <= kanan) {
+        int tengah = (kiri + kanan) / 2;
+        if (data[tengah] == x) {
+            return tengah;
+        } else if (data[tengah] < x) {
+            kiri = tengah + 1;
+        } else {
+            kanan = tengah - 1;
+        }
+    }
+    return -1;
+}
+
+// 3. Fungsi Interpolation Search
+int interpolationSearch(int data[], int jumlahData, int x) {
+    int low = 0;
+    int high = jumlahData - 1;
 
     while (low <= high && x >= data[low] && x <= data[high]) {
-        if (low == high) {
+        if (data[low] == data[high]) {
             if (data[low] == x) return low;
             return -1;
         }
+
         int pos = low + (((double)(high - low) / (data[high] - data[low])) * (x - data[low]));
 
         if (data[pos] == x) {
@@ -69,36 +51,54 @@ int main()
             high = pos - 1;
         }
     }
-     return -1;
-    }
-    
-    int jumlaharray = sizeof(array) / sizeof(array[0]);
-    int cari;
+    return -1;
+}
 
-    printf("Data yang tersedia:10, 20, 25, 30, 40, 50, 60, 70, 80\n");
+int main() {
+    int array[] = {10, 20, 25, 30, 40, 50, 60, 70, 80};
+    int n = sizeof(array) / sizeof(array[0]);
+    int cari;
+    clock_t mulai, selesai;
+    double waktu;
+
+    printf("Data yang tersedia: 10, 20, 25, 30, 40, 50, 60, 70, 80\n");
     printf("Masukkan angka yang ingin dicari: ");
     scanf("%d", &cari);
 
-    // Catat waktu mulai
-    clock_t mulai = clock();
+    // --- 1. Hasil Linear Search ---
+    mulai = clock();
+    int hasilLinear = linearSearch(array, n, cari);
+    selesai = clock();
+    waktu = (double)(selesai - mulai) / CLOCKS_PER_SEC;
 
-    int hasil = interpolationSearch(array, jumlaharray, cari);
-
-    // Catat waktu selesai dan hitung selisihnya
-    clock_t selesai = clock();
-    double waktu = (double)(selesai - mulai) / CLOCKS_PER_SEC;
-
-    if (hasil != -1) {
-        printf("\nKetemu! Angka %d ada di indeks ke-%d\n", cari, hasil);
-    } else {
-        printf("\nAngka %d tidak ditemukan dalam data.\n", cari);
-    }
+    printf("\n=== LINEAR SEARCH ===\n");
+    printf("Index  : %d\n", hasilLinear);
     printf("Waktu  : %.9f detik\n", waktu);
     printf("Memori : %zu bytes\n", sizeof(array));
-     return 0;   
-}    
-   
 
+    // --- 2. Hasil Binary Search ---
+    mulai = clock();
+    int hasilBinary = binarySearch(array, n, cari);
+    selesai = clock();
+    waktu = (double)(selesai - mulai) / CLOCKS_PER_SEC;
 
+    printf("\n=== BINARY SEARCH ===\n");
+    printf("Index  : %d\n", hasilBinary);
+    printf("Waktu  : %.9f detik\n", waktu);
+    printf("Memori : %zu bytes\n", sizeof(array));
+
+    // --- 3. Hasil Interpolation Search ---
+    mulai = clock();
+    int hasilInterp = interpolationSearch(array, n, cari);
+    selesai = clock();
+    waktu = (double)(selesai - mulai) / CLOCKS_PER_SEC;
+
+    printf("\n=== INTERPOLATION SEARCH ===\n");
+    printf("Index  : %d\n", hasilInterp);
+    printf("Waktu  : %.9f detik\n", waktu);
+    printf("Memori : %zu bytes\n", sizeof(array));
+
+    return 0;
+}
 
    
