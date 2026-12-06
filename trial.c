@@ -6,14 +6,12 @@ int main() {
     int search;
 
     printf("Cari angka: ");
-    scanf("%d", &search);
 
     clock_t start = clock();
-    for (int i = 0; i < sizeof(array) / sizeof(array[0]); i++) {
+    for (int i = 0; i < sizeof(array); i++) {
         if (array[i] == search) {
-            printf("Index  : %d\n", i);
-            printf("Waktu  : %f detik\n", CLOCKS_PER_SEC);
-            printf("memori : %zu bytes\n", sizeof(array));
+            printf("Waktu  : %f\n", CLOCKS_PER_SEC);
+            printf("sizeof : %d\n", sizeof(array));
             return 0;
         }
     }
