@@ -47,10 +47,8 @@ int main() {
             printf("sizeof : %d\n", sizeof(array));
             return 0;
             }   
-    }   
+        }   
 
 } 
-   
- 
 
    
