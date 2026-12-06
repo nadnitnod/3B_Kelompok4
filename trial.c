@@ -1,18 +1,20 @@
 #include <stdio.h>
 #include <time.h>
 
-int main() {
+int main() 
+{
     int array[] = {10, 20, 25, 30, 40, 50, 60, 70, 80};
     int search;
+    int n= sizeof(array) / sizeof(array[0]);
 
     printf("Cari angka: ");
     scanf("%d", &search);
 
-    clock_t startlinear = clock (); 
+    clock_t start = clock (); 
     for (int i = 0; i < sizeof(array); i++) {
         if (array[i] == search) 
         break;
-         clock_t endlinear = clock (); 
+         clock_t end = clock (); 
         {
             printf("index : %d\n", i);
             printf("Waktu  : %f\n", CLOCKS_PER_SEC);
@@ -28,7 +30,7 @@ int main() {
         int kanan = n-1;
 
         clock_t start = clock (); 
-    while (kiri<=kanan){
+         while (kiri<=kanan){
         langkahBinary++;
         int tengah = (kiri+kanan)/2;
             if (array[tengah]==search){
@@ -40,25 +42,22 @@ int main() {
             kanan = tengah-1;}
         } 
         clock_t end = clock();
-        double waktu = (double)(end-start)/CLOCKS_PER_SEC;
 
           { printf("index : %d\n", IndexBinary);
-            printf("Waktu  : %f\n", langkahBinary);
+            printf("Waktu  : %f\n", (double)langkahBinary);
             printf("sizeof : %d\n", sizeof(array));
-            return 0;
+        
             }   
-        }   
-
-int interpolationSearch(int data[], int jumlahData, int x) {
-    int low = 0;
-    int high = jumlahData - 1;
+    }   
+    int interpolationSearch(int data[], int jumlahData, int x) {
+        int low = 0;
+        int high = jumlahData - 1;
 
     while (low <= high && x >= data[low] && x <= data[high]) {
         if (low == high) {
             if (data[low] == x) return low;
             return -1;
         }
-
         int pos = low + (((double)(high - low) / (data[high] - data[low])) * (x - data[low]));
 
         if (data[pos] == x) {
@@ -70,20 +69,20 @@ int interpolationSearch(int data[], int jumlahData, int x) {
             high = pos - 1;
         }
     }
-    return -1;
+     return -1;
+    }
     
-    int data[] = {1, 4, 11, 25, 32, 37, 40, 43, 47};
-    int jumlahData = sizeof(data) / sizeof(data[0]);
+    int jumlaharray = sizeof(array) / sizeof(array[0]);
     int cari;
 
-    printf("Data yang tersedia: 1, 4, 11, 25, 32, 37, 40, 43, 47\n");
+    printf("Data yang tersedia:10, 20, 25, 30, 40, 50, 60, 70, 80\n");
     printf("Masukkan angka yang ingin dicari: ");
     scanf("%d", &cari);
 
     // Catat waktu mulai
     clock_t mulai = clock();
 
-    int hasil = interpolationSearch(data, jumlahData, cari);
+    int hasil = interpolationSearch(array, jumlaharray, cari);
 
     // Catat waktu selesai dan hitung selisihnya
     clock_t selesai = clock();
@@ -94,12 +93,12 @@ int interpolationSearch(int data[], int jumlahData, int x) {
     } else {
         printf("\nAngka %d tidak ditemukan dalam data.\n", cari);
     }
-
     printf("Waktu  : %.9f detik\n", waktu);
-    printf("Memori : %zu bytes\n", sizeof(data));
+    printf("Memori : %zu bytes\n", sizeof(array));
+     return 0;   
+}    
+   
 
-    return 0;
-}
 
 
    
