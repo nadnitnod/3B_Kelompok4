@@ -71,8 +71,7 @@ int interpolationSearch(int data[], int jumlahData, int x) {
         }
     }
     return -1;
-}
-
+    
     int data[] = {1, 4, 11, 25, 32, 37, 40, 43, 47};
     int jumlahData = sizeof(data) / sizeof(data[0]);
     int cari;
@@ -96,7 +95,6 @@ int interpolationSearch(int data[], int jumlahData, int x) {
         printf("\nAngka %d tidak ditemukan dalam data.\n", cari);
     }
 
-    // Tampilkan waktu dan memori dalam bytes menggunakan sizeof
     printf("Waktu  : %.9f detik\n", waktu);
     printf("Memori : %zu bytes\n", sizeof(data));
 
