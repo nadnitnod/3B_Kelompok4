@@ -6,19 +6,22 @@ int main() {
     int search;
 
     printf("Cari angka: ");
+    scanf("%d", &search);
 
-    clock_t start = clock();
+    clock_t start = clock (); 
     for (int i = 0; i < sizeof(array); i++) {
         if (array[i] == search) {
+            printf("index : %d\n", i);
             printf("Waktu  : %f\n", CLOCKS_PER_SEC);
             printf("sizeof : %d\n", sizeof(array));
             return 0;
         }
     }
-    clock_t end = clock();
+    clock_t end = clock ();
 
     return 0;
 }
+ 
     int Binary { 
         int kiri =0 
         int kanan = n-1;
