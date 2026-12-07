@@ -19,30 +19,35 @@ int main() {
     clock_t start = clock (); 
     clock_t end = clock ();
 
-int binary() {
-        int langkahBinary=0;int IndexBinary =-1;int kiri =0;int kanan = n-1;
+    int inter(int arr[], int n, int x) {
+    int low = 0, high = n - 1;
 
-        clock_t start = clock (); 
-         while (kiri<=kanan){
-        langkahBinary++;
-        int tengah = (kiri+kanan)/2;
-            if (array[tengah]==search){
-            IndexBinary = tengah;
-            break; }
-            else if (array[tengah]<search){
-            kiri = tengah+1; }
-            else{
-            kanan = tengah-1;}
-        } 
-        clock_t end = clock();
+    while (low <= high && x >= arr[low] && x <= arr[high]) {
+        if (low == high) return (arr[low] == x) ? low : -1;
 
-          { printf("index : %d\n", IndexBinary);
-            printf("Waktu  : %d\n",langkahBinary);
-            printf("sizeof : %d\n", sizeof(array));
-        
+        int pos = low + ((( double)(high - low) / (arr[high] - arr[low])) * (x - arr[low]));
+
+        if (arr[pos] == x) return pos;
+        if (arr[pos] < x) low = pos + 1;
+        else high = pos - 1;
+    }
+    return -1;
+  } 
+
+    clock_t start = clock();
+    int indexInter = inter(array, jumlahData, search);
+    clock_t end = clock();
+    int waktu = (int)((end - start) * 1000000 / CLOCKS_PER_SEC);
+
+    printf("index  : %d\n", indexInter);
+    printf("Waktu  : %d\n", waktu);
+    printf("sizeof : %d\n", (int)sizeof(array));
+      
+    return 0; 
+ 
+  }
+
             }   
-
-
 
 }
     
