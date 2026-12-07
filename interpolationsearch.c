@@ -1,6 +1,18 @@
 #include <stdio.h>
 #include <time.h>
 
+// [DIUBAH] 1. Kode Linear Search temanmu dikeluarkan dari main() 
+// dan dibungkus menjadi fungsi sendiri agar tidak ada dua int main()
+int linearSearch(int data[], int jumlahData, int x) {
+    for (int i = 0; i < jumlahData; i++) {
+        if (data[i] == x) {
+            return i; // Mengembalikan indeks jika ketemu
+        }
+    }
+    return -1; // Mengembalikan -1 jika tidak ketemu
+}
+
+// 2. Fungsi Interpolation Search (Tidak ada yang diubah dari kodemu)
 int interpolationSearch(int data[], int jumlahData, int x) {
     int low = 0;
     int high = jumlahData - 1;
@@ -25,7 +37,9 @@ int interpolationSearch(int data[], int jumlahData, int x) {
     return -1;
 }
 
+// [DIUBAH] 3. Dijadikan HANYA SATU int main() di paling bawah
 int main() {
+    // [DIUBAH] Menggunakan 1 array saja (array temanmu dihapus) agar perbandingan adil
     int data[] = {1, 4, 11, 25, 32, 37, 40, 43, 47};
     int jumlahData = sizeof(data) / sizeof(data[0]);
     int cari;
@@ -34,23 +48,36 @@ int main() {
     printf("Masukkan angka yang ingin dicari: ");
     scanf("%d", &cari);
 
-    // Catat waktu mulai
-    clock_t mulai = clock();
+    // [DIUBAH] --- Bagian Pengujian Linear Search ---
+    // Dipanggil lewat fungsi linearSearch() yang sudah dibuat di atas
+    clock_t mulaiLinear = clock();
+    int hasilLinear = linearSearch(data, jumlahData, cari);
+    clock_t selesaiLinear = clock();
+    double waktuLinear = (double)(selesaiLinear - mulaiLinear) / CLOCKS_PER_SEC;
 
-    int hasil = interpolationSearch(data, jumlahData, cari);
-
-    // Catat waktu selesai dan hitung selisihnya
-    clock_t selesai = clock();
-    double waktu = (double)(selesai - mulai) / CLOCKS_PER_SEC;
-
-    if (hasil != -1) {
-        printf("\nKetemu! Angka %d ada di indeks ke-%d\n", cari, hasil);
+    printf("\n=== HASIL LINEAR SEARCH ===\n");
+    if (hasilLinear != -1) {
+        printf("Ketemu! Angka %d ada di indeks ke-%d\n", cari, hasilLinear);
     } else {
-        printf("\nAngka %d tidak ditemukan dalam data.\n", cari);
+        printf("Angka %d tidak ditemukan dalam data.\n", cari);
     }
+    printf("Waktu  : %.9f detik\n", waktuLinear);
+    printf("Memori : %zu bytes\n", sizeof(data));
 
-    // Tampilkan waktu dan memori dalam bytes menggunakan sizeof
-    printf("Waktu  : %.9f detik\n", waktu);
+    // [DIUBAH] --- Bagian Pengujian Interpolation Search ---
+    // Variabel waktu dibedakan namanya (mulaiInterp & selesaiInterp) agar tidak bentrok dengan milik Linear Search
+    clock_t mulaiInterp = clock();
+    int hasilInterp = interpolationSearch(data, jumlahData, cari);
+    clock_t selesaiInterp = clock();
+    double waktuInterp = (double)(selesaiInterp - mulaiInterp) / CLOCKS_PER_SEC;
+
+    printf("\n=== HASIL INTERPOLATION SEARCH ===\n");
+    if (hasilInterp != -1) {
+        printf("Ketemu! Angka %d ada di indeks ke-%d\n", cari, hasilInterp);
+    } else {
+        printf("Angka %d tidak ditemukan dalam data.\n", cari);
+    }
+    printf("Waktu  : %.9f detik\n", waktuInterp);
     printf("Memori : %zu bytes\n", sizeof(data));
 
     return 0;

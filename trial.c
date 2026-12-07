@@ -28,51 +28,56 @@ int main() {
 }
 
 
-#include <stdio.h> // 1. Wajib ada agar bisa pakai perintah printf
-
-// 2. Fungsi untuk mencari angka
 int interpolationSearch(int data[], int jumlahData, int x) {
     int low = 0;
     int high = jumlahData - 1;
 
-    // Ulangi selama batas kiri <= batas kanan dan x masih di dalam rentang nilai array
     while (low <= high && x >= data[low] && x <= data[high]) {
-        
-        // Rumus tebakan posisi (pos)
-        int pos = low + (((double)(high - low) / (data[high] - data[low])) * (x - data[low]));
-
-        // Cek 1: Langsung ketemu!
-        if (data[pos] == x) {
-            return pos; // Kembalikan nomor indeksnya, lalu berhenti
+        if (data[low] == data[high]) {
+            if (data[low] == x) return low;
+            return -1;
         }
 
-        // Cek 2: Target lebih besar dari tebakan -> geser batas kiri ke kanan
+        int pos = low + (((double)(high - low) / (data[high] - data[low])) * (x - data[low]));
+
+        if (data[pos] == x) {
+            return pos;
+        }
         if (data[pos] < x) {
             low = pos + 1;
-        } 
-        // Cek 3: Target lebih kecil dari tebakan -> geser batas kanan ke kiri
-        else {
+        } else {
             high = pos - 1;
         }
     }
-
-    return -1; // Kalau sampai selesai tidak ketemu, kembalikan -1
+    return -1;
 }
 
-// 3. Program utama yang pertama kali dijalankan komputer
 int main() {
-    int data[] = {1, 4, 11, 25, 32, 37, 40, 43, 47};
-    int jumlahData = 9; // Jumlah total elemen di atas
-    int cari = 32;      // Angka yang mau dicari
+    int jumlahData = sizeof(data) / sizeof(data[0]);
+    int cari;
 
-    // Panggil fungsi pencarian dan simpan hasilnya ke variabel 'hasil'
+    printf("Data yang tersedia: 1, 4, 11, 25, 32, 37, 40, 43, 47\n");
+    printf("Masukkan angka yang ingin dicari: ");
+    scanf("%d", &cari);
+
+    // Catat waktu mulai
+    clock_t mulai = clock();
+
     int hasil = interpolationSearch(data, jumlahData, cari);
 
+    // Catat waktu selesai dan hitung selisihnya
+    clock_t selesai = clock();
+    double waktu = (double)(selesai - mulai) / CLOCKS_PER_SEC;
+
     if (hasil != -1) {
-        printf("Ketemu di indeks ke-%d\n", hasil);
+        printf("\nKetemu! Angka %d ada di indeks ke-%d\n", cari, hasil);
     } else {
-        printf("Angka tidak ditemukan\n");
+        printf("\nAngka %d tidak ditemukan dalam data.\n", cari);
     }
+
+    // Tampilkan waktu dan memori dalam bytes menggunakan sizeof
+    printf("Waktu  : %.9f detik\n", waktu);
+    printf("Memori : %zu bytes\n", sizeof(data));
 
     return 0;
 }
