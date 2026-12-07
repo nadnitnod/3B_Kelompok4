@@ -1,14 +1,25 @@
 #include <stdio.h>
 #include <time.h>
 
-// 1. Fungsi Linear Search
-int linearSearch(int data[], int jumlahData, int x) {
-    for (int i = 0; i < jumlahData; i++) {
-        if (data[i] == x) {
-            return i;
+int main() {
+    int array[] = {10, 20, 25, 30, 40, 50, 60, 70, 80};
+    int search;
+
+    printf("Cari angka: ");
+    scanf("%d", &search);
+
+    clock_t start = clock (); 
+    for (int i = 0; i < sizeof(array); i++) {
+        if (array[i] == search) {
+            printf("index : %d\n", i);
+            printf("Waktu  : %f\n", CLOCKS_PER_SEC);
+            printf("sizeof : %d\n", sizeof(array));
+            return 0;
         }
     }
-    return -1;
+    clock_t end = clock ();
+
+    return 0;
 }
 
 // 2. Fungsi Binary Search
