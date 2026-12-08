@@ -7,14 +7,11 @@ int binary(int array[], int n, int search) {
     clock_t start = clock();
     while (kiri <= kanan) {
         langkahBinary++;
-        int tengah = (kiri + kanan) / 2;
-        if (array[tengah] == search) {
-            IndexBinary = tengah;
+        int tengah = (kiri + kanan)/2;
+        if (array[tengah] == search) { IndexBinary = tengah;
             break; }
-        else if (array[tengah] < search) {
-            kiri = tengah + 1;}
-        else {
-            kanan = tengah - 1;}
+        else if (array[tengah]<search) {kiri = tengah + 1;}
+        else {kanan = tengah - 1;}
     }
 
     clock_t end = clock();
