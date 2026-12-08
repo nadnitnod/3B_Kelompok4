@@ -20,7 +20,7 @@ int binary(int array[], int n, int search) {
     clock_t end = clock();
 
     printf("index : %d\n", IndexBinary);
-    printf("Waktu : %f\n", (double)(end - start) / CLOCKS_PER_SEC);
+    printf("Waktu_binary : %f\n", (double)(end - start) / CLOCKS_PER_SEC);
     printf("sizeof : %d\n", (int)(sizeof(int) * n));
     printf("Langkah : %d\n", langkahBinary);
 
@@ -43,7 +43,7 @@ int inter(int arr[], int n, int x) {
 }
 
 int main() {
-    int array[] = {10, 20, 25, 30, 40, 50, 60, 70, 80};
+    int array[] = {10, 20, 25, 30, 40, 50, 60, 70, 80,};
     int search;
     int n = sizeof(array) / sizeof(array[0]);
 
@@ -53,7 +53,7 @@ int main() {
     for (int i = 0; i < n; i++) {
         if (array[i] == search) {
             printf("index  : %d\n", i);
-            printf("Waktu  : %d\n", CLOCKS_PER_SEC);
+            printf("Waktu_linear  : %d\n", CLOCKS_PER_SEC);
             printf("sizeof : %d\n", sizeof(array));
             break;
         }
@@ -67,7 +67,7 @@ int main() {
     int indexInter = inter(array, n, search);
 
     printf("index  : %d\n", indexInter);
-    printf("Waktu  : %f\n", CLOCKS_PER_SEC);
+    printf("Waktu_Interpolation  : %f\n", CLOCKS_PER_SEC);
     printf("sizeof : %d\n", sizeof(array));
     return 0;
 }
