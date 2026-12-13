@@ -1,0 +1,33 @@
+
+#Markdown Algoritma Searching Struktur Linear, Binary, Searching
+
+'''C 
+
+#Include <stdio.h>
+// Digunakan Untuk Membaca Hasil Input Dari Keyboard
+
+#include <time.h>
+// Digunakan Untuk Membaca waktu selama proses compile 
+
+### Declare Binary
+
+int binary(int array[], int n, int search);
+```
+
+### Parameter
+
+| Parameter | Tipe Data | Deskripsi |
+| :--- | :--- | :--- |
+| `array[]` | `int[]` | *Array* sumber yang berisi elemen terurut (*ascending*). |
+| `n` | `int` | Jumlah total elemen di dalam `array`. |
+| `search` | `int` | Nilai target yang ingin dicari. |
+
+### Nilai Kembalian (*Return Value*)
+
+* **`int`**: Mengembalikan posisi indeks elemen jika ditemukan (`0` hingga `n - 1`), atau **`-1`** jika nilai `search` tidak ada di dalam *array*.
+1. Tentukan `kiri = 0` //area pencarian dimulai dari kotak nomor 0 dan 'kanan = n - 1` //area pencarian berakhir di kotak terakhir.
+2. Selama `kiri <= kanan` //ulangi terus selama masih ada kotak yang belum diperiksa, hitung `tengah = (kiri + kanan) / 2` //cari kotak yang letaknya di tengah-tengah area pencarian.
+3. Jika `array[tengah] == search`, simpan indeks lalu berhenti
+4. Jika `array[tengah] < search`, cari di `kanan (kiri = tengah + 1)`
+5. Jika `array[tengah] > search`, cari di `kiri (kanan = tengah - 1)`
+6. Jika perulangan selesai tanpa hasil, indeks tetap `-1` //nilai tidak ditemukan atau tidak ada di array
