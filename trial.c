@@ -64,7 +64,7 @@ int main() {
     int indexInter = inter(array, n, search);
 
     printf("index  : %d\n", indexInter);
-    printf("Waktu_Interpolation  : %f\n", CLOCKS_PER_SEC);
+    printf("Waktu_Interpolation  : %f\n", (double)(end - start) / CLOCKS_PER_SEC);
     printf("sizeof : %d\n", sizeof(array));
     return 0;
 }
