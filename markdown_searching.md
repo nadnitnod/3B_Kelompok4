@@ -2,7 +2,7 @@
 #Markdown Algoritma Searching Struktur Linear, Binary, Searching
 ## Kelompok_4
 
-'''C 
+```c
 
 #Include <stdio.h>
 // Digunakan Untuk Membaca Hasil Input Dari Keyboard
