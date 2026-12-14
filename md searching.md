@@ -71,7 +71,7 @@
     clock_t start = clock();: Mencatat waktu awal.
     clock_t end = clock();: Mencatat waktu akhir.
 ```
-# Declare Interolation
+# Declare Interpolation
 ## Penjelasan
 
 Interpolation Search adalah algoritma pencarian data pada array yang sudah terurut. Algoritma ini memperkirakan posisi data berdasarkan nilai awal dan akhir array untuk menemukan angka yang dicari.
