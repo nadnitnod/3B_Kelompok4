@@ -9,12 +9,12 @@
 #include <time.h>
 // Digunakan Untuk Membaca waktu selama proses compile 
 
-### Declare Binary
+###Declare Binary
 
 int binary(int array[], int n, int search);
 ```
 
-### Parameter
+###Parameter
 
 | Parameter | Tipe Data | Deskripsi |
 | :--- | :--- | :--- |
@@ -22,7 +22,7 @@ int binary(int array[], int n, int search);
 | `n` | `int` | Jumlah total elemen di dalam `array`. |
 | `search` | `int` | Nilai target yang ingin dicari. |
 
-### Nilai Kembalian (*Return Value*)
+###Nilai Kembalian (*Return Value*)
 
 * **`int`**: Mengembalikan posisi indeks elemen jika ditemukan (`0` hingga `n - 1`), atau **`-1`** jika nilai `search` tidak ada di dalam *array*.
 1. Tentukan `kiri = 0` //area pencarian dimulai dari kotak nomor 0 dan 'kanan = n - 1` //area pencarian berakhir di kotak terakhir.
@@ -32,7 +32,7 @@ int binary(int array[], int n, int search);
 5. Jika `array[tengah] > search`, cari di `kiri (kanan = tengah - 1)`
 6. Jika perulangan selesai tanpa hasil, indeks tetap `-1` //nilai tidak ditemukan atau tidak ada di array
 
-# Linear
+#Linear
 ### Penjelasan Fungsi Linear
 - **int main ()** = fungsi utama untuk menentukan titik awal dalam menjalankan program
 - **int array []** = menyimpan sekumpulan nilai bilangan bulat (integer) dalam satu variabel 
